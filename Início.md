@@ -1,1 +1,6 @@
-Welcome to the chef-openvpn wiki!
+Quer acessar a Internet de forma segura a partir do seu smartphone ou laptop quando conectado a uma rede não confiável, como o Wi-Fi de um hotel ou café? Uma Rede Privada Virtual (VPN) permite você acessar uma rede privada e segura através de uma rede insegura. Todo tráfego entre a máquina e a rede é criptografado, impossibilitando a análise.
+
+Combinado com conexões HTTPS, essa configuração permite a você proteger seus logins e transações. Você pode contornar as restrições geográficas e censura, e proteger a sua localização e tráfego HTTP não criptografado a partir da rede não confiável.
+
+OpenVPN é uma solução de VPN full-featured open source Secure Socket Layer (SSL), que acomoda uma ampla gama de configurações. Neste tutorial, vamos configurar um servidor OpenVPN em uma gota e, em seguida, configurar o acesso a ele a partir do Windows, OS X, iOS e Android. Este tutorial vai manter a instalação e etapas de configuração mais simples possível para estas configurações.
+# Passo 1: Configurando o ambiente Open
