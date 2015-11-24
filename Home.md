@@ -1,1 +1,7 @@
-Welcome to the chef-openvpn wiki!
+### Documentação do trabalho de Redes
+### Alunos:
+
+###  - Lucas Moura, 
+###  - Thiago Ribeiro, 
+###  - Luciano Prestes e 
+###  - Marcos Ramos
