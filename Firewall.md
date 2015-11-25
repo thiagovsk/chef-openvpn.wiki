@@ -12,7 +12,7 @@ Agora é necessário liberar o tráfego TCP na porta 443, que é onde o OpenVPN 
 
     vim /etc/default/ufw
 
-Procure pela linha cotnendo `DEFAULT_FORWARD_POLICY="DROP"` e altere `DROP` para `ACCEPT`:
+Procure pela linha contendo `DEFAULT_FORWARD_POLICY="DROP"` e altere `DROP` para `ACCEPT`:
 
     DEFAULT_FORWARD_POLICY="ACCEPT"
 
