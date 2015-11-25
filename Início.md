@@ -15,3 +15,9 @@ O OpenVPN é uma solução de VPN open source que funciona por cima do SSL (Secu
 * [Certificado e Chaves do Cliente](../Certificado-e-Chaves-do-Cliente)
 * [Perfil OpenVPN unificado](../Criando-um-perfil-OpenVPN-unificado-para-clientes)
 * [Configurando um cliente OpenVPN](../Usando-a-Rede-VPN-no-seu-computador)
+
+### Alunos
+- Lucas Moura;
+- Thiago Ribeiro;
+- Luciano Prestes;
+- Marcos Ramos.
