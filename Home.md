@@ -8,13 +8,13 @@ Combinado com conexões HTTPS, essa configuração permite a você proteger seus
 O OpenVPN é uma solução de VPN open source que funciona por cima do SSL (Secure Socket Layer), que é altamente configurável. Neste tutorial, é explicado como configurar um servidor OpenVPN e, em seguida, configurar o acesso a ele a partir de um cliente.
 
 ### Conteúdo
-* [Configuração do Servidor OpenVPN](../Configuração-do-Servidor)
-* [Certificado e Chaves do Servidor](../Certificado-e-Chaves-do-Servidor)
-* [Encaminhamento de Pacotes](../Encaminhamento-de-Pacotes)
-* [Firewall](../Firewall)
-* [Certificado e Chaves do Cliente](../Certificado-e-Chaves-do-Cliente)
-* [Perfil OpenVPN unificado](../Criando-um-perfil-OpenVPN-unificado-para-clientes)
-* [Configurando um cliente OpenVPN](../Usando-a-Rede-VPN-no-seu-computador)
+* [Configuração do Servidor OpenVPN](Configuração-do-Servidor)
+* [Certificado e Chaves do Servidor](Certificado-e-Chaves-do-Servidor)
+* [Encaminhamento de Pacotes](Encaminhamento-de-Pacotes)
+* [Firewall](Firewall)
+* [Certificado e Chaves do Cliente](Certificado-e-Chaves-do-Cliente)
+* [Perfil OpenVPN unificado](Criando-um-perfil-OpenVPN-unificado-para-clientes)
+* [Configurando um cliente OpenVPN](Usando-a-Rede-VPN-no-seu-computador)
 
 ### Alunos
 - Lucas Moura;
