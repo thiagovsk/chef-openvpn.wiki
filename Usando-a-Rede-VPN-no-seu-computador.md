@@ -1,9 +1,13 @@
+Esta página será usada para mostrar como fizemos para configurar um arquivo .ovpn para os nossos testes.
+
 A conexão VPN pode ser feita via arquivo de configuração, portanto primeiramente é necessário ter os seguintes arquivos:
 
-- client1.crt
-- client1.key
+- clientNUMERO.crt
+- clientNUMERO.key
 - client.ovpn
 - ca.crt
+
+Onde NUMERO equivale a uma das possíveis chaves e certificadas geradas no servidor.
 
 Você pode utilizar nosso script caso necessário, para isso você precisa primeiro clonar esse repositório, ou copiar o arquivo get_keys.sh, nos nossos exemplos geramos chaves para usuários chamados client1, client2, client3, assim sucessivamente, portanto para utilizá-lo deve-se levar em consideração o nome que foi dado durante a configuração da rede VPN ao gerar as chaves para os clientes.
 
