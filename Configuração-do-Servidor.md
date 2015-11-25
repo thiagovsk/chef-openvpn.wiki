@@ -25,7 +25,7 @@ Uma vez extraído o arquivo de configuração, abra-o com seu editor de texto fa
 É necessário realizar várias edições neste arquivo. Procure pela seção parecida com essas linhas:
     # Diffie hellman parameters.
     # Generate your own with:
-    #   openssl dhparam -out dh1024.pem 1024
+    # openssl dhparam -out dh1024.pem 1024
     # Substitute 2048 for 1024 if you are using
     # 2048 bit keys.
     dh dh1024.pem
@@ -37,15 +37,18 @@ Edite a linha contendo dh dh1024.pem para:
 Para utilizar chaves RSA com 2048 bits.
 
 Ainda neste arquivo, procure pela seção:
-    # If enabled, this directive will configure
-    # all clients to redirect their default
-    # network gateway through the VPN, causing
-    # all IP traffic such as web browsing and
-    # and DNS lookups to go through the VPN
-    # (The OpenVPN server machine may need to NAT
-    # or bridge the TUN/TAP interface to the internet
-    # in order for this to work properly).
-    ;push "redirect-gateway def1 bypass-dhcp"
+
+```
+   # If enabled, this directive will configure
+   # all clients to redirect their default
+   # network gateway through the VPN, causing
+   # all IP traffic such as web browsing and
+   # and DNS lookups to go through the VPN
+   # (The OpenVPN server machine may need to NAT
+   # or bridge the TUN/TAP interface to the internet
+   # in order for this to work properly).
+   ;push "redirect-gateway def1 bypass-dhcp"
+```
 
 Descomente a linha
 
@@ -55,10 +58,11 @@ para
 
     push "redirect-gateway def1 bypass-dhcp"
 
-Isso fará com que o servidor redirecione o tráfego do cliente para seu destino.
+Isso fará com que o servidor redirecione o tráfego do cliente todo pelo VPN.
 
 A próxima alteração a ser realizada é nessa parte do arquivo:
 
+```
     # Certain Windows-specific network settings
     # can be pushed to clients, such as DNS
     # or WINS server addresses.  CAVEAT:
@@ -67,25 +71,31 @@ A próxima alteração a ser realizada é nessa parte do arquivo:
     # DNS servers provided by opendns.com.
     ;push "dhcp-option DNS 208.67.222.222"
     ;push "dhcp-option DNS 208.67.220.220"
+```
 
 Descomente as últimas duas linhas dessa parte para
 
     push "dhcp-option DNS 208.67.222.222"
     push "dhcp-option DNS 208.67.220.220"
 
-Para registrar o servidor DNS que será utilizado para resolver nomes. Note que este endereço também dever ser configurado nos clientes.
+Para registrar o servidor DNS que será utilizado para resolver nomes. Essa configuração é feita com o
+intuito de fazer com que todo o tráfego DNS seja feito pelo VPN, sempre que possível.
 
 A última edição a ser feita neste arquivo é na parte:
 
+```
     # You can uncomment this out on
     # non-Windows systems.
     ;user nobody
     ;group nogroup
+```
 
 Descomente as últimas duas linhas dessa parte para ficar:
 
+```
     user nobody
     group nogroup
+```
 
 Por padrão o OpenVNP vai ser executado como usuário **root** e portanto com total acesso ao sistema. Com essas linhas configura-se o OpenVPN a utilizar o usuário **nobody** no grupo **nogroup**, que são o usuário e grupo utilizados para executar aplicações não confiáveis.
 
