@@ -1,6 +1,4 @@
-Existem vários métodos para gerenciar os arquivos do cliente, mas o mais fácil usa um _perfil unificado_. Isto é feito modificando o arquivo de modelo client.ovpn para incluir o CA do servidor, e certificado do cliente e sua chave. Uma vez feito, somente o perfil client.ovpn precisa ser importado para o aplicativo OpenVPN do cliente.
-
-Vamos criar um perfil único para o nosso dispositivo `client1` no mesmo **computador local** onde baixamos todos os arquivos do cliente. Este computador local pode ser o cliente ou apenas uma local para editar os arquivos de autenticação. O arquivo de modelo `client.ovpn` original deve ser duplicado e renomeado
+Vamos criar um perfil para o nosso dispositivo `client1` no mesmo **computador local** onde baixamos todos os arquivos do cliente. Este computador local pode ser o cliente ou apenas uma local para editar os arquivos de autenticação. O arquivo de modelo `client.ovpn` original deve ser duplicado e renomeado
 
 **Nota:** O nome do seu client.ovpn duplicado não precisa estar relacionada com o dispositivo do cliente. O aplicativo OpenVPN do lado do cliente usará o nome do arquivo como um identificador para a conexão VPN em si. Em vez disso, você deve duplicar `client.ovpn` com o nome que você deseja identificar seu computador. Por exemplo: `work.ovpn` será identificado como trabalho, `school.ovpn` como a escola etc.
 
@@ -19,48 +17,12 @@ Em seguida, encontrar o texto mostrado abaixo e descomentar o usuário `nobody` 
     user nobody
     group nogroup
 
-A trecho abaixo precisa que essas três linhas sejam comentadas para que possamos incluir o certificado e a chave diretamente no arquivo `FRC.ovpn`. O trecho deve se parecer com esse:
+O trecho abaixo precisa que essas três linhas sejam renomeadas para o nome dos respectivos arquivos baixado pelo cliente:
 
     # SSL/TLS parms.
     # . . .
-    #ca ca.crt
-    #cert client.crt
-    #key client.key
-
-Para mesclar os arquivos individuais em um perfil unificado, o conteúdo dos `ca.crt`, `client1.crt` e `client1.key` são coladas diretamente no perfil `.ovpn` usando uma sintaxe XML-like básica. O XML no final do arquivo deve ter a seguinte forma:
-
-    <ca>
-    (inserir ca.crt aqui)
-    </ ca>
-    <cert>
-    (inserir client1.crt aqui)
-    </ cert>
-    <key>
-    (inserir client1.key aqui)
-    </ key>
-
-AO terminar, o fim do arquivo deve ser semelhante a este exemplo:
-
-    <ca>
-    -----BEGIN CERTIFICATE-----
-    . . .
-    -----END CERTIFICATE-----
-    </ca>
-
-    <cert>
-    Certificate:
-    . . .
-    -----END CERTIFICATE-----
-    . . .
-    -----END CERTIFICATE-----
-    </cert>
-
-    <key>
-    -----BEGIN PRIVATE KEY-----
-    . . .
-    -----END PRIVATE KEY-----
-    </key>
-
-O arquivo `client1.crt` tem alguma informação extras nele mas não há problema em incluir o arquivo inteiro.
+    ca ca.crt
+    cert client1.crt
+    key client1.key
 
 Salve as alterações e saia. Temos agora um perfil de cliente unificado OpenVPN para configurar o nosso `client1`.
